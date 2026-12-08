@@ -1,0 +1,42 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Build / packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test & cache directories
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Data & outputs (large files / generated artifacts)
+data/raw/
+data/processed/
+outputs/
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.pkl
+*.onnx

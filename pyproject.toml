@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breast-histopathology-benchmark"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "pandas",
+    "pyyaml",
+    "scikit-learn",
+    "pytest",
+    "scikit-image",
+    "lightgbm",
+    "torch",
+    "torchvision"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

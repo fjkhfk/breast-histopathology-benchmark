@@ -1,0 +1,47 @@
+project:
+  name: breast_histopathology_benchmark
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  outputs_dir: outputs
+
+data:
+  raw_dir: data/raw
+  image_size: 224
+  test_size: 0.2
+  val_size: 0.15
+  group_col: patient_id
+  target_col: label
+  filename_pattern: "^SOB_(?P<cls>[BM])_(?P<subtype>[^-]+)-(?P<year>[^-]+)-(?P<patient_id>[^-]+)-(?P<mag>[^-]+)-(?P<patch>\\d+)"
+
+features:
+  color_hist_bins: 16
+  use_glcm: true
+
+models:
+  custom_cnn:
+    epochs: 20
+    batch_size: 32
+    learning_rate: 0.001
+  densenet121:
+    epochs: 15
+    batch_size: 32
+    learning_rate: 0.0005
+    fine_tune_layers: 20
+  resnet50:
+    epochs: 15
+    batch_size: 32
+    learning_rate: 0.0005
+    fine_tune_layers: 20
+  svm_rbf:
+    c_values: [0.1, 1.0, 10.0]
+    gamma: scale
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+
+outputs:
+  dir: outputs
